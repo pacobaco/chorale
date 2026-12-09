@@ -10,7 +10,18 @@ import { usePool } from "@/lib/usePool";
 import { ModeBar, useModeStats } from "./ModeBar";
 
 const PCS = ["C", "C♯/D♭", "D", "E♭/D♯", "E", "F", "F♯/G♭", "G", "A♭/G♯", "A", "B♭/A♯", "B"];
-const pcName = (m: number) => midiName(m).replace(/-?\d+$/, "");
+const SHARP_KEYS = ["G major", "D major", "A major", "E major", "B major", "F♯ major", "C♯ major", "E minor", "B minor", "F♯ minor", "C♯ minor", "G♯ minor", "D♯ minor", "A minor"];
+const SHARPS: Record<string, string> = { "E♭": "D♯", "A♭": "G♯", "B♭": "A♯" };
+/** Spell with sharps in sharp keys (and for the raised 7th in A minor). */
+const spell = (n: string, curKey: string) => {
+  const m = n.match(/^([A-G][♯♭]?)(-?\d*)$/);
+  if (!m) return n;
+  const sharpy = SHARP_KEYS.includes(curKey);
+  const pc = sharpy && SHARPS[m[1]] && !(curKey === "A minor" && m[1] !== "A♭") ? SHARPS[m[1]] : m[1];
+  return pc + m[2];
+};
+const noteName = (m: number, k: string) => spell(midiName(m), k);
+const pcName = (m: number, k: string) => noteName(m, k).replace(/-?\d+$/, "");
 type Q = { c: ChoraleData; ph: Phrase; idx: number; bass: Note[]; sop: Note[] };
 
 function makeQ(pool: ChoraleData[], level: number): Q | null {
@@ -139,7 +150,7 @@ export function BassTrainer() {
           </div>
           <div className="row">
             <button className="btn primary" onClick={() => playSop(false)}>▶ Soprano</button>
-            <button className="btn" onClick={playStart}>▶ First bass note ({pcName(q.bass[0][2])})</button>
+            <button className="btn" onClick={playStart}>▶ First bass note ({pcName(q.bass[0][2], q.ph.key)})</button>
             {result && <button className="btn" onClick={() => playSop(true)}>▶ Soprano + Bach’s bass</button>}
           </div>
           <div className="slots" aria-label="Bass notes">
@@ -148,7 +159,7 @@ export function BassTrainer() {
               const v = mode === "tap" ? taps[i] : undefined;
               return (
                 <span key={i} className={`slot ${done ? (result![i] ? "right" : "wrong") : v != null ? "filled" : ""}`}>
-                  {done ? pcName(n[2]) : v != null ? PCS[v].split("/")[0] : i === 0 ? pcName(n[2]) : "·"}
+                  {done ? pcName(n[2], q.ph.key) : v != null ? PCS[v].split("/")[0] : i === 0 ? pcName(n[2], q.ph.key) : "·"}
                 </span>
               );
             })}
@@ -179,7 +190,7 @@ export function BassTrainer() {
           {err && <p className="notice">{err}</p>}
           {result && (
             <div className={`feedback ${result.filter(Boolean).length / result.length >= (mode === "tap" ? 0.8 : 0.7) ? "good" : "bad"}`}>
-              <p><b>{result.filter(Boolean).length} of {result.length} bass notes</b> matched Bach’s line ({q.bass.map((n) => midiName(n[2])).join(" ")}).</p>
+              <p><b>{result.filter(Boolean).length} of {result.length} bass notes</b> matched Bach’s line ({q.bass.map((n) => noteName(n[2], q.ph.key)).join(" ")}).</p>
               <p className="hint">{displayTitle(q.c)} (BWV {q.c.bwv}), phrase {q.idx + 1}. <Link href={`/explore/${q.c.id}?phrase=${q.idx}`}>Explore this chorale →</Link></p>
               <div className="row">
                 <button className="btn" onClick={reset}>Try again</button>
