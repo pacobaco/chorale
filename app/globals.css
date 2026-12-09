@@ -166,7 +166,8 @@ input[type="range"] { accent-color: var(--wine-2); width: 100%; }
 @media (max-width: 760px) { .ex-grid { grid-template-columns: 1fr; } .lvl { padding: 0.4rem 0.5rem; } .lvl b { font-size: 0.68rem; letter-spacing: 0.06em; } .lvl span { font-size: 0.82rem; } }
 .mix-row { display: grid; grid-template-columns: 1fr auto auto; gap: 0.4rem; align-items: center; margin-bottom: 0.35rem; }
 .mix-row.solo .mix-name { color: var(--wine-2); font-weight: 600; }
-.tempo { display: grid; gap: 0.2rem; margin-top: 0.6rem; font-size: 0.92rem; }
+.tempo { display: block; margin-top: 0.6rem; font-size: 0.92rem; }
+.tempo input { display: block; margin-top: 0.25rem; }
 .check { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.4rem; }
 .phrase-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .pchip { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 0.35rem 0.6rem; font: inherit; cursor: pointer; display: grid; text-align: left; color: var(--ink); font-weight: 600; }
