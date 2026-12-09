@@ -1,0 +1,7 @@
+Music: J. S. Bach, four-part chorales (public domain). Data in public/chorales/ is derived from the
+music21 corpus (bach/*.mxl, Riemenschneider numbering), encoded by Margaret Greentree (jsbchorales.net).
+See https://github.com/cuthbertLab/music21/blob/master/music21/corpus/license.txt
+Analysis (Roman numerals, keys, cadences) is produced automatically with music21 (BSD license).
+
+Organ samples in public/samples/organ/: tonejs-instruments by Nicholaus Brosowsky,
+https://github.com/nbrosowsky/tonejs-instruments, licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
